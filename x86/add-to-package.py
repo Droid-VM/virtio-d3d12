@@ -15,7 +15,7 @@ files = ["dx12um_virtio_x86.dll", "droidvm_vulkan_x86.dll", "vulkan_freedreno_x8
 inf = package / "virtio_wddm_rs.inf"
 text = inf.read_text()
 for name in files:
-    shutil.copy2(win3d / "dist/d3d12-x86" / name, package / name)
+    shutil.copy2(win3d / "dist/x86" / name, package / name)
     if f"{name} = 1,," not in text:
         text = text.replace("[SourceDisksFiles]\n", f"[SourceDisksFiles]\n{name} = 1,,\n")
     if f"{name},,,0" not in text:

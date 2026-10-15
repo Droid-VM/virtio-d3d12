@@ -1,5 +1,5 @@
 # dx12um_virtio.dll: the D3D12 user-mode driver (OpenAdapter12), vkd3d-proton
-# linked in statically. Built by win3d/build_d3d12.sh, which also builds the
+# linked in statically. Built by win3d/build.sh d3d12, which also builds the
 # vkd3d-proton static libraries this links against (VKD3D_BUILD).
 PREFIX?=aarch64-w64-mingw32
 BUILD_DIR?=build
