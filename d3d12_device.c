@@ -45,7 +45,20 @@ static VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL bridge_vkGetInstanceProcAddr(VkI
     return loader_gipa(instance, name);
 }
 
+static void silence_vkd3d_stderr_by_default(void) {
+    /* vkd3d-proton defaults to logging info/fixme lines to stderr. A WDDM UMD
+     * must not spam an application's stderr pipe unless debugging is requested:
+     * launchers that read stdout before draining stderr (e.g. 3DMark spawning
+     * adapter_info.exe / DXR_info.exe) deadlock once the 4 KB pipe fills up. */
+    if (!d3d12_umd_log_enabled() && !GetEnvironmentVariableA("VKD3D_DEBUG", NULL, 0)) {
+        SetEnvironmentVariableA("VKD3D_DEBUG", "none");
+        _putenv("VKD3D_DEBUG=none");
+    }
+}
+
 static HRESULT create_vkd3d_device(D3D12_UMD_Device *device) {
+    silence_vkd3d_stderr_by_default();
+
     static const char *const instance_extensions[] = { VK_LUNARG_DIRECT_DRIVER_LOADING_EXTENSION_NAME };
     const struct vkd3d_instance_create_info instance_info = {
         .pfn_vkGetInstanceProcAddr = bridge_vkGetInstanceProcAddr,
